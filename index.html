@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handled — Run Tryouts Start to Finish.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-2:#233559;
+    --cream:#EFE9DC;
+    --cream-2:#E5DDC8;
+    --clay:#B5502D;
+    --clay-2:#9C4324;
+    --field:#2C4A32;
+    --field-2:#213A27;
+    --charcoal:#232420;
+    --white:#FAFAF7;
+    --line: rgba(35,36,32,0.14);
+    --line-light: rgba(250,250,247,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Source Serif 4', Georgia, serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:0.95;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* subtle ruled-paper texture used on cream sections */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 37px,
+      var(--line) 37px,
+      var(--line) 38px
+    );
+  }
+
+  /* ===== PLATFORM BAR ===== */
+  .platform-bar{
+    background:var(--ink); color:var(--white);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+  }
+  .platform-bar-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    padding:10px 32px;
+  }
+  .platform-bar-inner span{opacity:0.85;}
+  .platform-bar-inner strong{color:var(--clay); font-weight:600;}
+  .platform-bar-inner a{
+    color:var(--white); text-decoration:none; opacity:0.9; white-space:nowrap;
+  }
+  .platform-bar-inner a:hover{opacity:1; text-decoration:underline;}
+  @media (max-width:640px){
+    .platform-bar-inner{padding:9px 20px; font-size:11.5px;}
+  }
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,233,220,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .wordmark{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px;
+    letter-spacing:0.04em;
+    color:var(--ink);
+  }
+  .wordmark span{color:var(--clay);}
+  .nav-links{display:flex; align-items:center; gap:32px;}
+  .nav-links a.textlink{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    text-decoration:none;
+    color:var(--charcoal);
+    opacity:0.75;
+  }
+  .nav-links a.textlink:hover{opacity:1;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    text-decoration:none;
+    padding:11px 20px;
+    border-radius:3px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-clay{background:var(--clay); color:var(--white); box-shadow:0 2px 0 var(--clay-2);}
+  .btn-clay:hover{box-shadow:0 4px 0 var(--clay-2);}
+  .btn-ink{background:var(--ink); color:var(--white); box-shadow:0 2px 0 #0f182c;}
+  .btn-ink:hover{box-shadow:0 4px 0 #0f182c;}
+  .btn-outline{border-color:var(--charcoal); color:var(--charcoal); background:transparent;}
+  .btn-outline-light{border-color:var(--line-light); color:var(--white); background:transparent;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:88px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--clay);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:2px; background:var(--clay);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:56px;
+    align-items:start;
+  }
+  h1.display{
+    font-size:clamp(44px, 6vw, 76px);
+    color:var(--ink);
+    margin-bottom:26px;
+  }
+  h1.display em{
+    font-style:normal;
+    color:var(--clay);
+  }
+  .hero-sub{
+    font-size:19px;
+    color:var(--charcoal);
+    opacity:0.85;
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
+  .hero-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--charcoal);
+    opacity:0.6;
+    margin-top:14px;
+  }
+
+  /* ===== SIGNATURE: ROSTER BOARD ===== */
+  .board{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow: 0 24px 48px -24px rgba(27,42,74,0.25);
+    overflow:hidden;
+  }
+  .board-head{
+    background:var(--ink);
+    color:var(--white);
+    padding:14px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .board-head .dot{width:7px; height:7px; border-radius:50%; background:var(--clay); display:inline-block; margin-right:8px;}
+  .board-tabs{
+    display:flex; gap:4px;
+    padding:10px 20px 0;
+    background:var(--white);
+  }
+  .board-tabs .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:7px 12px;
+    border-radius:3px 3px 0 0;
+    color:var(--charcoal);
+    opacity:0.45;
+  }
+  .board-tabs .tab.active{
+    background:var(--cream-2);
+    opacity:1;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .board-row{
+    display:grid;
+    grid-template-columns: 44px 1fr auto auto;
+    align-items:center;
+    gap:14px;
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    transform: translateY(8px);
+    animation: rise 0.5s ease forwards;
+  }
+  .grade .unit{font-size:11px; opacity:0.6; margin-left:1px;}
+  .board-row:last-child{border-bottom:none;}
+  .board-row:nth-child(1){animation-delay:0.05s;}
+  .board-row:nth-child(2){animation-delay:0.18s;}
+  .board-row:nth-child(3){animation-delay:0.31s;}
+  .board-row:nth-child(4){animation-delay:0.44s;}
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--charcoal);
+    opacity:0.45;
+  }
+  .player{
+    font-size:15.5px;
+    font-weight:600;
+  }
+  .player small{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:400;
+    opacity:0.55;
+    margin-top:2px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .grade{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    font-weight:600;
+    color:var(--field);
+    background:rgba(44,74,50,0.09);
+    padding:3px 9px;
+    border-radius:3px;
+  }
+  .grade.cut{color:var(--clay); background:rgba(181,80,45,0.1);}
+  .status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--field);
+    white-space:nowrap;
+  }
+  .status.sent-anyway{color:var(--clay);}
+  .board-foot{
+    padding:14px 20px;
+    background:var(--cream-2);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--charcoal);
+    opacity:0.75;
+  }
+
+  /* ===== SECTION SCAFFOLDING ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{
+    font-size:clamp(32px, 4vw, 46px);
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  .section-head p{font-size:17px; opacity:0.8; max-width:56ch;}
+
+  /* ===== PROBLEM (dark) ===== */
+  .problem{background:var(--ink); color:var(--white);}
+  .problem .section-head h2{color:var(--white);}
+  .problem .section-head p{color:var(--white); opacity:0.7;}
+  .problem-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line-light);
+    border:1px solid var(--line-light);
+  }
+  .p-card{
+    background:var(--ink);
+    padding:32px 30px;
+  }
+  .p-card .mono{
+    font-size:12px;
+    color:var(--clay);
+    display:block;
+    margin-bottom:10px;
+    text-transform:uppercase;
+  }
+  .p-card p{font-size:16px; opacity:0.85; max-width:42ch;}
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .step{
+    padding:34px 28px 34px 0;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .step:last-child{border-right:none;}
+  .step-num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:52px;
+    color:var(--cream-2);
+    -webkit-text-stroke: 1.5px var(--clay);
+    color:transparent;
+    line-height:1;
+    margin-bottom:18px;
+  }
+  .step h3{
+    font-family:'Bebas Neue', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-size:22px;
+    color:var(--ink);
+    margin-bottom:12px;
+  }
+  .step p{font-size:15.5px; opacity:0.82; max-width:32ch;}
+
+  /* ===== ROSTER BUILDING ===== */
+  .roster-section{background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .roster-grid{
+    display:grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap:56px;
+    align-items:center;
+  }
+  .section-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(30px,4vw,42px);
+    text-transform:uppercase;
+    color:var(--ink);
+    line-height:1.05;
+    margin-bottom:18px;
+  }
+  .section-lead{font-size:17px; opacity:0.82; max-width:48ch; margin-bottom:22px;}
+  .check-list{list-style:none;}
+  .check-list li{
+    font-size:15px; padding:10px 0; border-top:1px solid var(--line);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .check-list li:first-child{border-top:none;}
+  .check-list li::before{content:"✓"; color:var(--field); font-weight:600; flex-shrink:0;}
+
+  .master-card{
+    background:var(--ink); color:var(--white);
+    border-radius:4px; padding:26px 26px 30px;
+    box-shadow: 0 24px 48px -24px rgba(27,42,74,0.4);
+  }
+  .master-head{
+    padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--line-light);
+    font-size:12px; letter-spacing:0.06em;
+  }
+  .master-feed-label{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase;
+    opacity:0.55; letter-spacing:0.06em; margin-bottom:10px;
+  }
+  .feed-row{
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+    padding:9px 0; display:flex; align-items:center; gap:10px;
+    border-bottom:1px solid rgba(250,250,247,0.08);
+  }
+  .feed-dot{width:6px; height:6px; border-radius:50%; background:var(--clay); flex-shrink:0;}
+  .master-arrow{text-align:center; font-size:20px; opacity:0.5; margin:14px 0;}
+  .master-result{
+    text-align:center; font-family:'Bebas Neue', sans-serif; letter-spacing:0.02em;
+    font-size:19px; text-transform:uppercase; background:rgba(181,80,45,0.18);
+    border:1px solid rgba(181,80,45,0.4); border-radius:3px; padding:14px;
+  }
+
+  /* ===== FEATURE STRIP ===== */
+  .feature-strip{background:var(--cream-2);}
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .f-card{
+    background:var(--white); border:1px solid var(--line); border-radius:4px;
+    padding:28px 26px;
+  }
+  .f-icon{
+    font-size:20px; color:var(--clay); margin-bottom:16px;
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(181,80,45,0.1);
+  }
+  .f-card h3{
+    font-family:'Bebas Neue', sans-serif; font-size:21px; letter-spacing:0.02em;
+    color:var(--ink); margin-bottom:10px; text-transform:uppercase;
+  }
+  .f-card p{font-size:15px; opacity:0.8;}
+
+  /* ===== TRUST MARKS ===== */
+  .trust{padding:64px 0; text-align:center;}
+  .trust-label{
+    font-size:12px; opacity:0.55; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:20px;
+  }
+  .trust-row{display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:16px;}
+  .trust-name{
+    font-family:'Bebas Neue', sans-serif; font-size:22px; letter-spacing:0.02em;
+    color:var(--ink); opacity:0.75; text-transform:uppercase;
+  }
+  .trust-sep{opacity:0.35; font-size:18px;}
+
+  /* ===== DIFFERENTIATOR (field green) ===== */
+  .diff{background:var(--field); color:var(--white);}
+  .diff-grid{
+    display:grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap:56px;
+    align-items:center;
+  }
+  .diff h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(30px,4vw,42px);
+    text-transform:uppercase;
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  .diff h2 em{font-style:normal; color:#DCE9C8;}
+  .diff p{font-size:17px; opacity:0.88; max-width:44ch; margin-bottom:20px;}
+  .profile-card{
+    background:var(--white);
+    color:var(--charcoal);
+    border-radius:4px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.35);
+  }
+  .profile-top{
+    background:var(--ink); color:var(--white);
+    padding:18px 22px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .profile-top .mono{font-size:11px; opacity:0.7; text-transform:uppercase;}
+  .profile-body{padding:24px 22px;}
+  .profile-name{font-size:20px; font-weight:700; margin-bottom:2px;}
+  .profile-meta{font-family:'IBM Plex Mono', monospace; font-size:11.5px; opacity:0.6; text-transform:uppercase; margin-bottom:18px;}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px;}
+  .stat{
+    background:var(--cream); border-radius:3px; padding:10px 8px; text-align:center;
+  }
+  .stat .v{font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:17px; color:var(--field);}
+  .stat .l{font-family:'IBM Plex Mono', monospace; font-size:9.5px; opacity:0.55; text-transform:uppercase; margin-top:2px;}
+  .share-btn{
+    width:100%; text-align:center;
+    background:var(--clay); color:var(--white);
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:0.06em;
+    padding:12px; border-radius:3px;
+  }
+
+  /* ===== PROOF ===== */
+  .proof{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1px solid var(--line); border-radius:4px; overflow:hidden;
+    background:var(--white);
+  }
+  .proof-cell{
+    padding:36px 28px; text-align:left; border-right:1px solid var(--line);
+  }
+  .proof-cell:last-child{border-right:none;}
+  .proof-cell .v{
+    font-family:'Bebas Neue', sans-serif; font-size:52px; color:var(--clay); line-height:1;
+  }
+  .proof-cell .l{font-family:'IBM Plex Mono', monospace; font-size:12.5px; opacity:0.65; margin-top:10px; text-transform:uppercase; letter-spacing:0.03em;}
+
+  /* ===== PRICING ===== */
+  .pricing-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .plan{
+    background:var(--white); border:1px solid var(--line); border-radius:4px;
+    padding:32px 26px; display:flex; flex-direction:column;
+  }
+  .plan.featured{border-color:var(--clay); box-shadow:0 16px 40px -20px rgba(181,80,45,0.35); position:relative;}
+  .plan.featured::before{
+    content:"MOST PICKED FOR TRYOUT SEASON";
+    position:absolute; top:-13px; left:26px;
+    background:var(--clay); color:var(--white);
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.05em;
+    padding:4px 10px; border-radius:2px;
+  }
+  .plan-name{font-family:'Bebas Neue', sans-serif; font-size:24px; letter-spacing:0.02em; color:var(--ink);}
+  .plan-price{font-family:'IBM Plex Mono', monospace; font-size:34px; font-weight:600; margin:14px 0 12px; color:var(--charcoal);}
+  .plan-price span{font-size:14px; opacity:0.55; font-weight:400;}
+  .module-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.03em;
+    padding:6px 11px; border-radius:3px; margin-bottom:18px;
+  }
+  .module-badge.module-yes{background:rgba(44,74,50,0.12); color:var(--field);}
+  .module-badge.module-no{background:rgba(35,36,32,0.08); color:var(--charcoal); opacity:0.65;}
+  .plan-desc{font-size:14px; opacity:0.7; margin-bottom:22px;}
+  .plan ul{list-style:none; margin-bottom:26px; flex-grow:1;}
+  .plan li{
+    font-size:14.5px; padding:8px 0; border-top:1px solid var(--line);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .plan li:first-child{border-top:none;}
+  .plan li::before{content:"—"; color:var(--clay); flex-shrink:0;}
+  .pricing-note{
+    text-align:center; font-family:'IBM Plex Mono', monospace; font-size:12.5px; opacity:0.6; margin-top:28px;
+  }
+
+  /* ===== FINAL CTA ===== */
+  .final{
+    background:var(--ink); color:var(--white); text-align:center;
+    padding:100px 0;
+  }
+  .final h2{
+    font-family:'Bebas Neue', sans-serif; font-size:clamp(36px,6vw,64px);
+    text-transform:uppercase; margin-bottom:20px; line-height:1;
+  }
+  .final h2 em{font-style:normal; color:var(--clay);}
+  .final p{opacity:0.75; max-width:48ch; margin:0 auto 34px; font-size:17px;}
+  .final .hero-ctas{justify-content:center;}
+
+  footer{
+    padding:36px 0; border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .footer-inner .mono{font-size:12px; opacity:0.55;}
+  .footer-links{display:flex; gap:22px;}
+  .footer-links a{font-family:'IBM Plex Mono', monospace; font-size:12px; opacity:0.6; text-decoration:none;}
+  .footer-links a:hover{opacity:1;}
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .problem-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none; border-bottom:1px solid var(--line); padding:28px 0;}
+    .diff-grid{grid-template-columns:1fr;}
+    .roster-grid{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    .proof{grid-template-columns:1fr;}
+    .proof-cell{border-right:none; border-bottom:1px solid var(--line);}
+    .pricing-grid{grid-template-columns:1fr;}
+    .trust-row{gap:10px;}
+    .trust-sep{display:none;}
+    .trust-row{flex-direction:column;}
+    .nav-links{gap:16px;}
+    .nav-links a.textlink{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .board-row{animation:none; opacity:1; transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="platform-bar">
+  <div class="wrap platform-bar-inner">
+    <span>You're looking at the <strong>Tryout Module</strong> — one part of the full Handled platform.</span>
+    <a href="https://handledreports.com" target="_blank" rel="noopener">See everything Handled does →</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="wordmark">HANDLED<span>.</span></div>
+    <div class="nav-links">
+      <a class="textlink" href="#phases">How it works</a>
+      <a class="textlink" href="#pricing">Pricing</a>
+      <a class="btn btn-clay" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Get Started</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tryout Season</div>
+      <h1 class="display">Run your whole<br>tryout. <em>Not just</em><br>tryout day.</h1>
+      <p class="hero-sub">Handled runs your tryouts start to finish — setup, live evaluation, roster decisions, and the follow-up every family is waiting on. One live leaderboard during the tryout. One place for your data after it. One professional report for every family, made-it or not.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-clay" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Start Your Free Trial →</a>
+        <a class="btn btn-outline" href="#phases">See how it works</a>
+      </div>
+      <div class="hero-note">3-day free trial · handledreports.com/pricing</div>
+    </div>
+
+    <div class="board">
+      <div class="board-head"><span><span class="dot"></span>FALL TRYOUT — LIVE LEADERBOARD</span><span>4 / 62 EVALUATED</span></div>
+      <div class="board-tabs">
+        <span class="tab">Overall</span>
+        <span class="tab active">60-Yard Dash</span>
+        <span class="tab">Exit Velo</span>
+        <span class="tab">Pop Time</span>
+      </div>
+      <div class="board-row">
+        <div class="num">1</div>
+        <div class="player">Colton R.<small>2027 · RHP</small></div>
+        <div class="grade">6.62<span class="unit">s</span></div>
+        <div class="status">Watch List</div>
+      </div>
+      <div class="board-row">
+        <div class="num">2</div>
+        <div class="player">Jackson M.<small>2028 · SS/2B</small></div>
+        <div class="grade">6.71<span class="unit">s</span></div>
+        <div class="status">Watch List</div>
+      </div>
+      <div class="board-row">
+        <div class="num">3</div>
+        <div class="player">Diego A.<small>2029 · C</small></div>
+        <div class="grade cut">6.94<span class="unit">s</span></div>
+        <div class="status sent-anyway">Evaluating</div>
+      </div>
+      <div class="board-row">
+        <div class="num">4</div>
+        <div class="player">Ben T.<small>2028 · OF</small></div>
+        <div class="grade cut">7.02<span class="unit">s</span></div>
+        <div class="status sent-anyway">Evaluating</div>
+      </div>
+      <div class="board-foot">Sort by overall grade or by any metric you tested. Rankings update the second a coach submits a number.</div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Reality</div>
+      <h2>Tryout season has a lot of moving parts. Most tools only cover one of them.</h2>
+      <p>The same handful of weeks every fall and every spring, spread across a group chat, a spreadsheet, and a stack of paper.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="p-card"><span class="mono">01</span><p>Setup lives across a group chat, a shared spreadsheet, and whatever the organization owner remembers from last year's schedule.</p></div>
+      <div class="p-card"><span class="mono">02</span><p>Day-of, coaches are grading on paper or from memory — different scales, different handwriting, none of it in one place when it's time to make decisions.</p></div>
+      <div class="p-card"><span class="mono">03</span><p>Building rosters means manually cross-referencing notes across every station and every coach, usually the same night, under a deadline.</p></div>
+      <div class="p-card"><span class="mono">04</span><p>Players who don't make a team often hear the least from the program, right when they need the clearest direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How It Works</div>
+      <h2>Four phases. One platform.</h2>
+      <p>Built around how a tryout actually runs, from the week before to the week after.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num display">01</div>
+        <h3>Setup</h3>
+        <p>Build the tryout event, add your evaluation criteria, and get every coach on the same scale before a single player steps on the field.</p>
+      </div>
+      <div class="step">
+        <div class="step-num display">02</div>
+        <h3>Day Of</h3>
+        <p>Coaches submit grades by text, voice note, or manual entry from the field. A live leaderboard ranks every player as evaluations come in.</p>
+      </div>
+      <div class="step">
+        <div class="step-num display">03</div>
+        <h3>Rosters</h3>
+        <p>Sort the master board by grade, position, or coach. Build teams and lock decisions from the same data everyone was just watching update.</p>
+      </div>
+      <div class="step">
+        <div class="step-num display">04</div>
+        <h3>Communication</h3>
+        <p>Every family gets a professional report within 24 to 48 hours. Made the team: next steps. Didn't: honest, specific development feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rosters" class="roster-section">
+  <div class="wrap roster-grid">
+    <div class="roster-visual">
+      <div class="master-card">
+        <div class="master-head"><span class="mono">MASTER TRYOUT — 2028 SEASON</span></div>
+        <div class="master-feed-label">Feeding From</div>
+        <div class="feed-row"><span class="feed-dot"></span> Orlando Session — Sept 6</div>
+        <div class="feed-row"><span class="feed-dot"></span> Tampa Session — Sept 13</div>
+        <div class="feed-row"><span class="feed-dot"></span> Winter Park Session — Sept 20</div>
+        <div class="master-arrow">↓</div>
+        <div class="master-result">One combined pool. One roster board.</div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Roster Building</div>
+      <h2 class="section-title">Every tryout feeds one decision.</h2>
+      <p class="section-lead">Running more than one tryout session before you set your teams? Link every session to a single master tryout and build your season roster from the full, combined pool — not four spreadsheets you're reconciling by hand at midnight.</p>
+      <ul class="check-list">
+        <li>Link unlimited tryout sessions to one master event</li>
+        <li>Sort the full roster board by position, grade, or any metric you tested</li>
+        <li>Assign players to teams directly from the board — no export, no re-entry</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Also Built In</div>
+      <h2>The rest of tryout day, covered</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="f-card">
+        <div class="f-icon">⚙</div>
+        <h3>The Combine</h3>
+        <p>Test whatever your organization actually measures — 60-yard dash, exit velocity, pop time, broad jump, or your own custom drills. Fully customizable, and run entirely from your phone.</p>
+      </div>
+      <div class="f-card">
+        <div class="f-icon">▶</div>
+        <h3>Video Capture</h3>
+        <p>Record video of a player's swing, delivery, or drill right from your phone during the tryout. It's saved to their evaluation for you or your coaches to review anytime after.</p>
+      </div>
+      <div class="f-card">
+        <div class="f-icon">✉</div>
+        <h3>Custom Email Templates</h3>
+        <p>Write your post-tryout emails once, in your program's voice, then send them to every family with one click — next steps for the roster, honest feedback for everyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="wrap diff-grid">
+    <div>
+      <div class="eyebrow" style="color:#DCE9C8;">Internal Metrics</div>
+      <h2>Your tryout data, <em>at your fingertips.</em></h2>
+      <p>Every number that hits the leaderboard — overall grade, 60-yard dash, exit velocity, whatever you tested — also lands in a dashboard built for the person running the tryout. See grade distribution across the whole pool, catch a coach whose grades are running high or low against the group, and sort the board by any metric, without opening a spreadsheet.</p>
+      <a class="btn btn-ink" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Get Started →</a>
+    </div>
+    <div class="profile-card">
+      <div class="profile-top"><span class="mono">Tryout Dashboard</span><span class="mono">●</span></div>
+      <div class="profile-body">
+        <div class="profile-name">2028 Position Players</div>
+        <div class="profile-meta">62 evaluated · 4 coaches · Live</div>
+        <div class="stat-row">
+          <div class="stat"><div class="v">52</div><div class="l">Avg Grade</div></div>
+          <div class="stat"><div class="v">18</div><div class="l">Watch List</div></div>
+          <div class="stat"><div class="v">4</div><div class="l">Coaches</div></div>
+          <div class="stat"><div class="v">±4</div><div class="l">Grade Spread</div></div>
+        </div>
+        <div class="share-btn">View Full Leaderboard</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-label mono">Trusted by organizations including</div>
+    <div class="trust-row">
+      <span class="trust-name">Team Elite</span>
+      <span class="trust-sep">·</span>
+      <span class="trust-name">GBG Baseball</span>
+      <span class="trust-sep">·</span>
+      <span class="trust-name">Power Baseball</span>
+      <span class="trust-sep">·</span>
+      <span class="trust-name">Ninth Inning Baseball</span>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Pick a plan before your next tryout</h2>
+      <p>The tryout module — live leaderboard, roster builder, internal dashboard, and automated reports — is included on Growth and Elite. Every plan starts with a 3-day free trial.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$99<span>/mo</span></div>
+        <div class="module-badge module-no">Tryout Module Not Included</div>
+        <div class="plan-desc">Player evaluation and reporting for a single team, outside of tryout season.</div>
+        <ul>
+          <li>Player evaluations and reports</li>
+          <li>Text, voice, and manual entry</li>
+        </ul>
+        <a class="btn btn-outline" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Start Free Trial</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">$199<span>/mo</span></div>
+        <div class="module-badge module-yes">✓ Tryout Module Included</div>
+        <div class="plan-desc">For orgs running full tryouts across multiple teams.</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Full tryout module: setup, live leaderboard, rosters</li>
+          <li>Internal metrics dashboard</li>
+          <li>Device data uploads (Trackman, Rapsodo, HitTrax, Blast Motion)</li>
+        </ul>
+        <a class="btn btn-clay" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Start Free Trial</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Elite</div>
+        <div class="plan-price">$249<span>/mo</span></div>
+        <div class="module-badge module-yes">✓ Tryout Module Included</div>
+        <div class="plan-desc">For larger organizations running tryouts across the whole club.</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Full branding across every report</li>
+          <li>Priority support during tryout weeks</li>
+        </ul>
+        <a class="btn btn-outline" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Start Free Trial</a>
+      </div>
+    </div>
+    <div class="pricing-note">Card required to start your trial · Cancel any time before it ends</div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Tryouts don't wait.<br>Neither should your <em>setup.</em></h2>
+    <p>Build your first tryout before your next one runs. Most orgs are live in under a day.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-clay" href="https://handledreports.com/pricing" target="_blank" rel="noopener">Start Your Free Trial →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="mono">HANDLED · handledreports.com</span>
+    <div class="footer-links">
+      <a href="https://handledreports.com/terms" target="_blank" rel="noopener">Terms</a>
+      <a href="https://handledreports.com/pricing" target="_blank" rel="noopener">Sign Up</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
